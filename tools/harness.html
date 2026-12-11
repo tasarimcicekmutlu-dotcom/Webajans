@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Yalnızca test içindir (tools/screens.sh geçici olarak dist/ içine kopyalar).
+     f=sayfa:genişlik:yükseklik:atla,...  → her biri bir iframe. "atla": baştan gizlenecek <main> bölümü sayısı.
+     Eski biçim de desteklenir: p, w, h, y (css seçici), menu, dd, submit. -->
+<html><head><meta charset="UTF-8"><style>body{margin:0;background:#3a3a3a;display:flex;gap:12px;padding:12px;align-items:flex-start}iframe{border:0;background:#000;flex:none}</style></head>
+<body><script>
+const q = new URLSearchParams(location.search);
+const frames = q.get("f")
+  ? q.get("f").split(",").map((s) => { const [p, w, h, skip] = s.split(":"); return { p, w: +w || 390, h: +h || 844, skip: +skip || 0 }; })
+  : (q.get("y") || "").split(",").map((sel) => ({ p: q.get("p") || "", w: +q.get("w") || 390, h: +q.get("h") || 844, sel }));
+frames.forEach((cfg) => {
+  const f = document.createElement("iframe");
+  f.style.width = cfg.w + "px"; f.style.height = (cfg.skip === 0 && q.get("f") ? (cfg.w < 600 ? 844 : 900) : cfg.h) + "px";
+  f.src = "/" + cfg.p;
+  f.onload = () => setTimeout(() => {
+    const d = f.contentDocument, main = d.querySelector("main");
+    const st = d.createElement("style");
+    st.textContent = ".js .reveal{opacity:1!important;transform:none!important}*,*::before,*::after{transition:none!important;animation-delay:-60s!important;animation-play-state:paused!important}.hero h1 .line>span{transform:none!important}";
+    d.head.appendChild(st);
+    let stop = null;
+    if (cfg.sel) { const t = d.querySelector(cfg.sel); stop = t && t.closest("main > *, footer"); }
+    if (stop || cfg.skip) {
+      let n = main.firstElementChild, i = 0;
+      while (n && n !== stop && (stop || i < cfg.skip)) { const nx = n.nextElementSibling; n.remove(); n = nx; i++; }
+      main.style.paddingTop = "70px";
+    }
+    if (q.get("f") && cfg.skip === 0) { const hero = main.firstElementChild; hero.style.minHeight = hero.offsetHeight + "px"; hero.style.height = hero.offsetHeight + "px"; f.style.height = cfg.h + "px"; }
+    if (q.get("menu")) d.querySelector(".menu-toggle").click();
+    if (q.get("dd")) d.querySelector(".dd-toggle").click();
+    if (q.get("submit")) d.querySelector("form.js-form button[type=submit]").click();
+  }, 300);
+  document.body.appendChild(f);
+});
+</script></body></html>

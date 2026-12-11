@@ -1,0 +1,50 @@
+[
+  {
+    "id": "d702370ee06e",
+    "published": true,
+    "title": "Özel Web Yazılımı",
+    "icon": "code",
+    "summary": "CRM, rezervasyon sistemi, B2B portal ve yönetim panelleri gibi iş süreçlerinize özel, ölçeklenebilir web uygulamaları.",
+    "link": "web-tasarim-ozel-yazilim.html#ozel-yazilim"
+  },
+  {
+    "id": "53c96bb21aa3",
+    "published": true,
+    "title": "Kurumsal Web Sitesi",
+    "icon": "building",
+    "summary": "Markanızın prestijini yansıtan, hızlı, mobil uyumlu ve kolay yönetilebilir kurumsal web siteleri.",
+    "link": "web-tasarim-ozel-yazilim.html#kurumsal-web"
+  },
+  {
+    "id": "228c74d45695",
+    "published": true,
+    "title": "E-Ticaret Sitesi",
+    "icon": "cart",
+    "summary": "Ödeme, kargo, pazaryeri ve e-fatura entegrasyonlarıyla satışa hazır, dönüşüm odaklı online mağazalar.",
+    "link": "e-ticaret.html"
+  },
+  {
+    "id": "2ef43930221d",
+    "published": true,
+    "title": "Google SEO",
+    "icon": "search",
+    "summary": "Teknik SEO, içerik stratejisi ve yerel SEO çalışmalarıyla Google’da görünürlüğünüzü ve organik trafiğinizi artırıyoruz.",
+    "link": "google-seo.html"
+  },
+  {
+    "id": "c121761c4241",
+    "published": true,
+    "title": "Google Ads & Meta Ads",
+    "icon": "megaphone",
+    "summary": "Google, Instagram ve Facebook reklamlarınızı veriye dayalı yönetiyor, bütçenizi ölçülebilir hedeflere yönlendiriyoruz.",
+    "link": "google-ads-meta-reklam-yonetimi.html"
+  },
+  {
+    "id": "5bc0e71f2e62",
+    "published": true,
+    "title": "Aylık Web Sitesi Bakımı",
+    "icon": "wrench",
+    "summary": "Güvenlik güncellemeleri, yedekleme, erişim takibi ve içerik değişiklikleriyle sitenizi her zaman güncel ve güvende tutuyoruz.",
+    "link": "web-sitesi-bakim.html"
+  }
+]

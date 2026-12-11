@@ -1,0 +1,57 @@
+# Render Blueprint — WebAjans
+# Render panelinde: New → Blueprint → bu depoyu seçin. Ayrıntılar: README → "Render'da yayın".
+#
+# Neden ücretli plan? Ücretsiz web servisinin dosya sistemi her yeniden başlatma/deploy'da silinir ve
+# kalıcı disk eklenemez: panelden girilen içerik, yüklenen görseller, yönetici hesabı ve teklif
+# talepleri kaybolur. Kalıcı disk yalnızca ücretli planlarda (Starter ve üstü) kullanılabilir.
+services:
+  - type: web
+    name: webajans
+    runtime: ruby
+    plan: starter
+    region: frankfurt          # Türkiye'ye en yakın Render bölgesi
+    branch: main
+    autoDeploy: false          # yalnızca siz "Manual Deploy" dediğinizde yayınlanır
+    # Derleme aşamasında kalıcı disk bağlı değildir: burada yalnızca bağımlılıklar kurulur ve
+    # depodaki içerikle bir deneme build'i alınarak hata kontrolü yapılır.
+    buildCommand: bundle install && WEBAJANS_STATE= WEBAJANS_DIST=/tmp/webajans-build-kontrol ruby build.rb
+    # Açılışta: disk hazırlanır (ilk seferde içerik kopyalanır), site diskteki içerikten oluşturulur,
+    # sunucu 0.0.0.0:$PORT üzerinde başlar.
+    startCommand: bundle exec ruby server/app.rb
+    healthCheckPath: /healthz
+    disk:
+      name: webajans-veri
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: WEBAJANS_STATE
+        value: /var/data
+      - key: WEBAJANS_HIDE_PLACEHOLDERS
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: FORCE_HTTPS
+        value: "1"
+      # --- İsteğe bağlı; değerleri Render panelinde girilir, depoya yazılmaz ---
+      - key: ADMIN_PATH             # panel adresini değiştirmek isterseniz (örn. /ozel-giris-7k2)
+        sync: false
+      - key: ADMIN_ALLOW_IPS        # panele yalnızca bu IP'lerden erişim (virgülle)
+        sync: false
+      - key: CLIENT_IP_HEADER       # README → Render → "IP kontrolü"
+        sync: false
+      - key: SMTP_HOST              # yeni teklif talebinde e-posta bildirimi
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: NOTIFY_TO
+        sync: false

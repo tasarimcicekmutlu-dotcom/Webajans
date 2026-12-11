@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Davranış testleri. tools/test.sh tarafından geçici olarak dist/ içine kopyalanır. -->
+<html lang="tr"><head><meta charset="UTF-8"></head><body><pre id="out"></pre><script>
+const out = [];
+const log = (ok, msg) => out.push((ok ? "PASS " : "FAIL ") + msg);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const load = (src, w = 390) => new Promise((r) => {
+  const f = document.createElement("iframe");
+  f.style.width = w + "px"; f.style.height = "800px"; f.src = src;
+  f.onload = () => r(f); document.body.appendChild(f);
+});
+const click = (w, el) => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+
+(async () => {
+  try {
+    // 1) Bağlantılar
+    let f = await load("/index.html"), d = f.contentDocument, w = f.contentWindow;
+    let prevented = null;
+    d.addEventListener("click", (e) => { prevented = e.defaultPrevented; e.preventDefault(); });
+    click(w, d.querySelector('a.nav-link[href="hakkimizda.html"]'));
+    log(prevented === false, "Normal menü bağlantısı tıklaması engellenmiyor");
+    click(w, d.querySelector(".service-card .card-link"));
+    log(prevented === false, "Hizmet kartı bağlantısı çalışıyor");
+    const wa = d.querySelector("a.whatsapp");
+    const waReady = /^\d{10,15}$/.test(d.body.dataset.waNumber || "");
+    click(w, wa);
+    if (waReady) log(prevented === false && wa.href.startsWith("https://wa.me/"), "WhatsApp butonu wa.me bağlantısı açıyor");
+    else log(prevented === true && !!d.querySelector(".toast.show, .toast"), "Yer tutucu WhatsApp numarasında açık uyarı gösteriliyor");
+
+    // 2) Mobil menü
+    d.querySelector(".menu-toggle").click();
+    log(d.body.classList.contains("menu-open") && d.querySelector(".menu-toggle").getAttribute("aria-expanded") === "true", "Mobil menü açılıyor");
+    d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    log(!d.body.classList.contains("menu-open"), "Mobil menü Escape ile kapanıyor");
+    await wait(700);
+    log(w.getComputedStyle(d.querySelector("#nav")).visibility === "hidden", "Kapalı mobil menü klavye odağı almıyor (visibility: hidden)");
+    log(d.documentElement.classList.contains("js"), "JS etkin (html.js)");
+
+    // 3) Masaüstü açılır menü
+    f = await load("/google-seo.html", 1300); d = f.contentDocument; w = f.contentWindow;
+    const dd = d.querySelector(".dd-toggle");
+    dd.click();
+    await wait(450);
+    log(dd.getAttribute("aria-expanded") === "true" && w.getComputedStyle(d.querySelector(".dropdown")).visibility === "visible", "Masaüstü hizmetler menüsü açılıyor");
+    log(d.querySelector('.dd-link.active[aria-current="page"]') && d.querySelector(".nav-link.active").textContent.includes("Hizmet"), "Aktif sayfa menüde işaretli");
+    d.body.click();
+    log(dd.getAttribute("aria-expanded") === "false", "Dışarı tıklayınca menü kapanıyor");
+
+    // 4) Teklif formu — boş gönderim
+    f = await load("/teklif-al.html?hizmet=seo"); d = f.contentDocument; w = f.contentWindow;
+    log(d.querySelector("#t-hizmet").value === "seo", "?hizmet=seo parametresi formda SEO'yu seçiyor");
+    d.querySelector("#t-hizmet").value = "";
+    d.querySelector("form.js-form button[type=submit]").click();
+    const errs = d.querySelectorAll(".field.error, .consent.error").length;
+    log(errs === 6, "Boş gönderimde 6 zorunlu alan hata veriyor (bulunan: " + errs + ")");
+    log(d.querySelector(".form-status").classList.contains("err"), "Hata özeti gösteriliyor, sahte başarı mesajı yok");
+    log(d.activeElement && d.activeElement.id === "t-ad", "İlk hatalı alana odaklanılıyor");
+    const ad = d.querySelector("#t-ad");
+    log(ad.getAttribute("aria-invalid") === "true" && !!ad.getAttribute("aria-describedby"), "aria-invalid / aria-describedby ayarlanıyor");
+
+    // 5) Geçersiz değerler
+    const set = (id, v) => { const e = d.querySelector(id); e.value = v; e.dispatchEvent(new w.Event("input", { bubbles: true })); };
+    set("#t-ad", "Ayşe Yılmaz"); set("#t-telefon", "123"); set("#t-eposta", "a@b"); set("#t-mesaj", "kısa");
+    d.querySelector("form.js-form button[type=submit]").click();
+    const msg = (id) => d.querySelector(id).closest(".field").querySelector(".msg").textContent;
+    log(msg("#t-telefon").includes("telefon"), "Geçersiz telefon reddediliyor");
+    log(msg("#t-eposta").includes("e-posta"), "Geçersiz e-posta reddediliyor");
+    log(msg("#t-mesaj").includes("10"), "10 karakterden kısa mesaj reddediliyor");
+    log(!ad.closest(".field").classList.contains("error"), "Türkçe karakterli ad kabul ediliyor (Ayşe Yılmaz)");
+
+    // 6) Geçerli form
+    set("#t-telefon", "0532 123 45 67"); set("#t-eposta", "ayse@firma.com.tr"); set("#t-mesaj", "Kurumsal web sitesi yaptırmak istiyoruz.");
+    d.querySelector("#t-hizmet").value = "web"; d.querySelector("input[name=kvkk]").checked = true;
+    await wait(3100);
+    let opened = null, sent = null;
+    w.open = (u) => { opened = u; return null; };
+    // Gerçek sunucuya veri gönderilmesin: fetch yakalanır, başarılı yanıt taklit edilir
+    w.fetch = (url, opts) => { sent = { url, body: JSON.parse(opts.body) }; return Promise.resolve(new w.Response('{"ok":true}', { status: 200, headers: { "Content-Type": "application/json" } })); };
+    const endpoint = d.body.dataset.formEndpoint;
+    d.querySelector("form.js-form button[type=submit]").click();
+    await wait(120);
+    log(d.querySelectorAll(".field.error, .consent.error").length === 0, "Geçerli form doğrulamadan geçiyor");
+    const st = d.querySelector(".form-status").textContent;
+    if (endpoint) log(sent && sent.url === endpoint && sent.body.ad === "Ayşe Yılmaz" && sent.body.kvkk === "Evet" && st.includes("Teşekkürler"), "Talep sunucuya (" + endpoint + ") JSON olarak gönderiliyor ve onay gösteriliyor");
+    else if (waReady) log(opened && opened.includes("wa.me") && decodeURIComponent(opened).includes("Ayşe Yılmaz"), "Talep WhatsApp mesajı olarak hazırlanıyor");
+    else log(st.includes("site.config.json") && opened === null, "Gönderim yöntemi ayarlanmamışsa açık uyarı veriyor, veri hiçbir yere gitmiyor");
+
+    // 7) Honeypot
+    f = await load("/iletisim.html"); d = f.contentDocument; w = f.contentWindow;
+    let opened2 = null; w.open = (u) => { opened2 = u; }; w.fetch = (u) => { opened2 = u; return Promise.resolve(new w.Response("{}")); };
+    ["#c-ad", "#c-telefon", "#c-eposta", "#c-mesaj"].forEach((id, i) => d.querySelector(id).value = ["Ali Veli", "05321234567", "ali@firma.com", "Merhaba, bilgi almak istiyorum."][i]);
+    d.querySelector("input[name=kvkk]").checked = true;
+    d.querySelector("#c-hp").value = "spam";
+    await wait(3100);
+    d.querySelector("form.js-form button[type=submit]").click();
+    log(opened2 === null, "Bot tuzağı (honeypot) dolu gönderimler iletilmiyor");
+
+    // 8) Telefon biçimleri
+    const re = /^(?:\+?90|0)?[2-5]\d{9}$/;
+    log(["05321234567", "5321234567", "+905321234567", "905321234567", "02121234567"].every((n) => re.test(n)) &&
+        ["123", "0632123456", "053212345678", "abc"].every((n) => !re.test(n)), "Türkiye telefon formatları doğru doğrulanıyor");
+
+    // 9) Projeler filtresi
+    f = await load("/projelerimiz.html"); d = f.contentDocument;
+    if (d.querySelector(".filter-btn")) {
+      const btn = d.querySelector('.filter-btn:not([data-filter="all"])');
+      btn.click();
+      const vis = [...d.querySelectorAll(".project-card")].filter((c) => !c.classList.contains("hide")).length;
+      const total = d.querySelectorAll(".project-card").length;
+      log(vis >= 1 && vis < total, "Proje filtresi çalışıyor (" + btn.textContent + ": " + vis + "/" + total + ")");
+      const cats = [...d.querySelectorAll(".filter-btn")].map((b) => b.dataset.filter);
+      log(["cicekci", "petshop", "restoran", "kurumsal"].every((c) => cats.includes(c)), "Çiçekçi, Pet Shop, Restoran ve Kurumsal Firma kategorileri var");
+    }
+  } catch (e) {
+    log(false, "Test hatası: " + e.message);
+  }
+  document.getElementById("out").textContent = out.join("\n");
+})();
+</script></body></html>

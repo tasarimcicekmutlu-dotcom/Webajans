@@ -1,0 +1,96 @@
+[
+  {
+    "id": "b01010cd5631",
+    "published": true,
+    "featured": true,
+    "title": "[Proje adı]",
+    "slug": "",
+    "client": "[Müşteri / firma adı]",
+    "category": "cicekci",
+    "tags": [
+      "Çiçekçi",
+      "E-Ticaret"
+    ],
+    "summary": "[Projenin kısa açıklaması]",
+    "description": "",
+    "technologies": [
+
+    ],
+    "image": "",
+    "imageAlt": "",
+    "url": "",
+    "result": "",
+    "year": "",
+    "theme": "orange"
+  },
+  {
+    "id": "10df1484d575",
+    "published": true,
+    "featured": true,
+    "title": "[Proje adı]",
+    "slug": "",
+    "client": "[Müşteri / firma adı]",
+    "category": "petshop",
+    "tags": [
+      "Pet Shop",
+      "E-Ticaret"
+    ],
+    "summary": "[Projenin kısa açıklaması]",
+    "description": "",
+    "technologies": [
+
+    ],
+    "image": "",
+    "imageAlt": "",
+    "url": "",
+    "result": "",
+    "year": "",
+    "theme": "dark"
+  },
+  {
+    "id": "d964ba14bdb1",
+    "published": true,
+    "featured": false,
+    "title": "[Proje adı]",
+    "slug": "",
+    "client": "[Müşteri / firma adı]",
+    "category": "restoran",
+    "tags": [
+      "Restoran & Kafe"
+    ],
+    "summary": "[Projenin kısa açıklaması]",
+    "description": "",
+    "technologies": [
+
+    ],
+    "image": "",
+    "imageAlt": "",
+    "url": "",
+    "result": "",
+    "year": "",
+    "theme": "light"
+  },
+  {
+    "id": "d2e27654f2d6",
+    "published": true,
+    "featured": false,
+    "title": "[Proje adı]",
+    "slug": "",
+    "client": "[Müşteri / firma adı]",
+    "category": "kurumsal",
+    "tags": [
+      "Kurumsal Web"
+    ],
+    "summary": "[Projenin kısa açıklaması]",
+    "description": "",
+    "technologies": [
+
+    ],
+    "image": "",
+    "imageAlt": "",
+    "url": "",
+    "result": "",
+    "year": "",
+    "theme": "warm"
+  }
+]

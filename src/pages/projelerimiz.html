@@ -1,0 +1,58 @@
+<!--PAGE
+{
+  "title": "Projelerimiz | Web Tasarım ve E-Ticaret Çalışmaları | WebAjans",
+  "description": "WebAjans'ın kurumsal web sitesi, e-ticaret, özel yazılım, SEO ve dijital reklam alanlarındaki çalışmalarını inceleyin. Projenizi konuşmak için bize ulaşın.",
+  "nav": "projeler",
+  "schemaType": "CollectionPage",
+  "breadcrumb": [["Projelerimiz"]],
+  "priority": 0.7
+}
+-->
+<section class="page-hero">
+  <div class="hero-bg" aria-hidden="true"><div class="grid-bg"></div><div class="orb orb-1"></div></div>
+  <div class="container">
+    {{BREADCRUMB}}
+    <span class="eyebrow reveal">Projelerimiz</span>
+    <h1 class="reveal">Fikirleri çalışan <span class="accent">dijital ürünlere</span> dönüştürüyoruz.</h1>
+    <p class="lead reveal">Kurumsal firmalar, çiçekçiler, pet shoplar, restoranlar ve e-ticaret markaları için hazırladığımız web siteleri ve dijital çözümler.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="liste-baslik">
+  <div class="container">
+    <h2 id="liste-baslik" class="sr-only">Proje listesi</h2>
+    {{PROJECT_FILTERS}}
+    {{PROJECTS}}
+    <p class="empty-note filter-empty" hidden>Bu kategoride henüz proje bulunmuyor.</p>
+  </div>
+</section>
+
+<!--IF has.references-->
+<section class="section tight" aria-labelledby="referans-baslik">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow reveal">Referanslarımız</span>
+      <h2 id="referans-baslik" class="reveal">Birlikte çalıştığımız <span class="accent">markalar</span>.</h2>
+    </div>
+    {{REFERENCES}}
+  </div>
+</section>
+<!--ENDIF has.references-->
+
+<section class="section light" aria-labelledby="sektor-baslik">
+  <div class="container split">
+    <div>
+      <span class="eyebrow reveal">Hangi sektörlere hizmet veriyoruz?</span>
+      <h2 id="sektor-baslik" class="reveal">Her sektöre <span class="accent">uygun</span> çözüm.</h2>
+      <p class="reveal" style="margin-top:1rem">Her sektörün müşteri davranışı, arama alışkanlıkları ve satın alma süreci farklıdır. Projeye başlamadan önce sektörünüzü ve rakiplerinizi inceleyerek size özel bir yol haritası hazırlıyoruz.</p>
+      <div class="btn-row" style="margin-top:2rem"><a href="teklif-al.html" class="btn btn-primary">Projenizi Anlatın {{ICON:arrow}}</a></div>
+    </div>
+    <div class="panel reveal reveal-right">
+      <div class="tech-grid">
+        <span>Kurumsal Firmalar</span><span>Çiçekçi</span><span>Pet Shop</span><span>Sağlık &amp; Klinik</span><span>Hukuk &amp; Danışmanlık</span><span>İnşaat &amp; Emlak</span><span>Moda &amp; Tekstil</span><span>Mobilya &amp; Dekorasyon</span><span>Lojistik</span><span>Eğitim</span><span>Restoran &amp; Kafe</span><span>Turizm &amp; Otel</span><span>Otomotiv</span><span>Sanayi &amp; Üretim</span><span>Teknoloji</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{CTA}}

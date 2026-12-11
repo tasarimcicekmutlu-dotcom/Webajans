@@ -1,0 +1,16 @@
+# --- GİZLİ: asla GitHub'a yüklenmez ---
+# Yönetici hesabı (parola özeti, 2FA anahtarı), teklif talepleri, yedekler, denetim kaydı
+data/
+.env
+.env.*
+*.pem
+*.key
+
+# --- Üretilen dosyalar ---
+dist/
+dist.yeni/
+dist.eski/
+*.tmp-*
+
+# --- Sistem ---
+.DS_Store

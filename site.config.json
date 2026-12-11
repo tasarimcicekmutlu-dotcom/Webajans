@@ -1,0 +1,42 @@
+{
+  "_OKUBENI": [
+    "Bu dosya firma ve iletişim bilgilerinin tek kaynağıdır. Projeler, yorumlar, referanslar, blog ve hizmet kartları content/ klasöründedir; en kolay yöntem yönetim panelidir (sh serve.sh → http://localhost:8080/yonetim).",
+    "Köşeli parantez [ ... ] içindeki değerler YER TUTUCUDUR; gerçek bilgilerle değiştirin.",
+    "Boş bırakılan (\"\") alanlar sitede gösterilmez.",
+    "Elle değişiklikten sonra: ruby build.rb  (çıktı: dist/ klasörü)",
+    "contact.mapsUrl boşsa Google Maps bağlantısı adresten otomatik oluşturulur; isterseniz Google Haritalar'daki işletme bağlantınızı yazın."
+  ],
+  "brand": "WebAjans",
+  "siteUrl": "https://www.example.com",
+  "companyTitle": "[Ticari unvan — örn. WebAjans Dijital Hizmetler Ltd. Şti.]",
+  "showPlaceholderSections": true,
+  "contact": {
+    "phoneDisplay": "0530 063 00 32",
+    "phone": "+905300630032",
+    "phone2Display": "0532 562 83 95",
+    "phone2": "+905325628395",
+    "whatsappNumber": "905300630032",
+    "whatsappMessage": "Merhaba, web siteniz üzerinden ulaşıyorum. Bilgi almak istiyorum.",
+    "email": "canalkacir1@gmail.com",
+    "address": "Akıncılar Mahallesi, Posta Caddesi No: 49",
+    "district": "Güngören",
+    "city": "İstanbul",
+    "mapsUrl": "",
+    "workingHours": ""
+  },
+  "social": {
+    "instagram": "",
+    "linkedin": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "form": {
+    "_aciklama": "Varsayılan /api/teklif: talepler bu projedeki sunucu (server/app.rb) tarafından kaydedilir ve panelde listelenir. Yalnızca statik barındırma kullanacaksanız Formspree gibi bir servisin https:// adresini yazın; boş bırakırsanız form WhatsApp mesajı hazırlar.",
+    "endpoint": "/api/teklif"
+  },
+  "seo": {
+    "googleSiteVerification": "",
+    "defaultOgImage": "assets/img/og-image.png",
+    "ga4MeasurementId": ""
+  }
+}

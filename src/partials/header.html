@@ -1,0 +1,33 @@
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="{{BRAND}} ana sayfa"><span class="logo-mark" aria-hidden="true">W</span><span>Web<span class="accent">Ajans</span></span></a>
+    <nav class="nav" id="nav" aria-label="Ana menü">
+      <a href="index.html" {{NAV:home}}>Ana Sayfa</a>
+      <a href="hakkimizda.html" {{NAV:hakkimizda}}>Hakkımızda</a>
+      <div class="nav-item">
+        <a href="hizmetlerimiz.html" {{NAV:hizmetler}}>Hizmetlerimiz</a>
+        <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="dd-hizmetler" aria-label="Hizmetler alt menüsünü aç">{{ICON:chevronDown}}</button>
+        <div class="dropdown" id="dd-hizmetler">
+          <div class="dropdown-inner">
+            <a href="web-tasarim-ozel-yazilim.html" {{SUBNAV:web}}><span class="dd-ico">{{ICON:code}}</span><span><strong>Web Tasarım &amp; Özel Yazılım</strong><small>Kurumsal site ve web uygulamaları</small></span></a>
+            <a href="e-ticaret.html" {{SUBNAV:eticaret}}><span class="dd-ico">{{ICON:cart}}</span><span><strong>E-Ticaret Çözümleri</strong><small>Satışa hazır online mağazalar</small></span></a>
+            <a href="google-seo.html" {{SUBNAV:seo}}><span class="dd-ico">{{ICON:search}}</span><span><strong>Google SEO</strong><small>Organik görünürlük ve trafik</small></span></a>
+            <a href="google-ads-meta-reklam-yonetimi.html" {{SUBNAV:reklam}}><span class="dd-ico">{{ICON:megaphone}}</span><span><strong>Google Ads &amp; Meta Reklam</strong><small>Ölçülebilir reklam yönetimi</small></span></a>
+            <a href="web-sitesi-bakim.html" {{SUBNAV:bakim}}><span class="dd-ico">{{ICON:wrench}}</span><span><strong>Aylık Web Sitesi Bakımı</strong><small>Güvenlik, yedek, güncelleme</small></span></a>
+            <a href="hizmetlerimiz.html" class="dd-all">Tüm hizmetleri incele →</a>
+          </div>
+        </div>
+      </div>
+      <a href="projelerimiz.html" {{NAV:projeler}}>Projelerimiz</a>
+      <!--IF has.blog--><a href="blog.html" {{NAV:blog}}>Blog</a><!--ENDIF has.blog-->
+      <a href="iletisim.html" {{NAV:iletisim}}>İletişim</a>
+      <a href="teklif-al.html" class="btn btn-primary nav-cta">Ücretsiz Teklif Al</a>
+    </nav>
+    <div class="header-cta">
+      <a href="teklif-al.html" class="btn btn-primary btn-sm">Teklif Al {{ICON:arrow}}</a>
+      <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>

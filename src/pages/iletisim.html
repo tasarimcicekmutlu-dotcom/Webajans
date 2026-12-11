@@ -1,0 +1,114 @@
+<!--PAGE
+{
+  "title": "İletişim | WebAjans Web Tasarım ve Dijital Ajans",
+  "description": "WebAjans ile telefon, WhatsApp veya e-posta üzerinden iletişime geçin. Web sitesi, e-ticaret, SEO ve reklam projeleriniz için sorularınızı yanıtlayalım.",
+  "nav": "iletisim",
+  "schemaType": "ContactPage",
+  "breadcrumb": [["İletişim"]],
+  "priority": 0.8,
+  "changefreq": "yearly"
+}
+-->
+<section class="page-hero">
+  <div class="hero-bg" aria-hidden="true"><div class="grid-bg"></div><div class="orb orb-1"></div></div>
+  <div class="container">
+    {{BREADCRUMB}}
+    <span class="eyebrow reveal">İletişim</span>
+    <h1 class="reveal">Harika bir projeye <span class="accent">başlayalım</span>.</h1>
+    <p class="lead reveal">Sorularınız için bize dilediğiniz kanaldan ulaşabilirsiniz. Detaylı fiyat teklifi almak isterseniz <a href="teklif-al.html" class="accent">teklif formunu</a> doldurmanız yeterli.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="kanal-baslik">
+  <div class="container contact-grid">
+    <div>
+      <span class="eyebrow reveal">Bize Ulaşın</span>
+      <h2 id="kanal-baslik" class="reveal" style="font-size:clamp(1.7rem,3vw,2.4rem)">İletişim bilgilerimiz</h2>
+      <div class="contact-list">
+        <a href="#" data-wa class="contact-item reveal">
+          <span class="icon-box">{{ICON:whatsapp}}</span>
+          <span><small>WhatsApp</small><strong>WhatsApp ile yazın</strong></span>
+        </a>
+        <a href="{{PHONE_HREF}}" {{PHONE_ATTR}} class="contact-item reveal" style="--d:.05s">
+          <span class="icon-box">{{ICON:phone}}</span>
+          <span><small>Telefon</small><strong>{{PHONE_DISPLAY}}</strong></span>
+        </a>
+        <!--IF contact.phone2-->
+        <a href="{{PHONE2_HREF}}" class="contact-item reveal" style="--d:.08s">
+          <span class="icon-box">{{ICON:phone}}</span>
+          <span><small>Telefon 2</small><strong>{{PHONE2_DISPLAY}}</strong></span>
+        </a>
+        <!--ENDIF contact.phone2-->
+        <a href="{{EMAIL_HREF}}" {{EMAIL_ATTR}} class="contact-item reveal" style="--d:.1s">
+          <span class="icon-box">{{ICON:mail}}</span>
+          <span><small>E-posta</small><strong>{{EMAIL}}</strong></span>
+        </a>
+        <!--IF contact.address-->
+        <a href="{{MAPS_HREF}}" target="_blank" rel="noopener noreferrer" class="contact-item reveal" style="--d:.15s">
+          <span class="icon-box">{{ICON:pin}}</span>
+          <span><small>Adres · Google Haritalar'da aç</small><strong>{{ADDRESS}}</strong></span>
+        </a>
+        <!--ENDIF contact.address-->
+        <!--IF contact.workingHours-->
+        <div class="contact-item reveal" style="--d:.2s">
+          <span class="icon-box">{{ICON:clock}}</span>
+          <span><small>Çalışma saatleri</small><strong>{{WORKING_HOURS}}</strong></span>
+        </div>
+        <!--ENDIF contact.workingHours-->
+      </div>
+    </div>
+
+    <div class="form-wrap reveal reveal-right">
+      <span class="eyebrow">Mesaj Gönderin</span>
+      <h2>Kısa bir mesaj bırakın</h2>
+      <form class="js-form form-grid" data-title="İletişim Mesajı" action="#" method="post" novalidate>
+        <div class="hp-field" aria-hidden="true"><label for="c-hp">Bu alanı boş bırakın</label><input id="c-hp" name="hp_url" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field">
+          <label for="c-ad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+          <input id="c-ad" name="ad" type="text" autocomplete="name" maxlength="80" placeholder="Adınız Soyadınız" required>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="c-telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+          <input id="c-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="05XX XXX XX XX" required>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field full">
+          <label for="c-eposta">E-posta <span class="req" aria-hidden="true">*</span></label>
+          <input id="c-eposta" name="eposta" type="email" autocomplete="email" maxlength="120" placeholder="ornek@firma.com" required>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field full">
+          <label for="c-mesaj">Mesajınız <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="c-mesaj" name="mesaj" minlength="10" maxlength="2000" placeholder="Size nasıl yardımcı olabiliriz?" required></textarea>
+          <span class="msg" role="alert"></span>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="kvkk" required>
+          <span><a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum; kişisel verilerimin talebimin yanıtlanması amacıyla işlenmesini kabul ediyorum.</span>
+          <span class="msg" role="alert"></span>
+        </label>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <div class="form-foot">
+          <small>* ile işaretli alanlar zorunludur.</small>
+          <button type="submit" class="btn btn-primary">Mesajı Gönder {{ICON:arrow}}</button>
+        </div>
+        <noscript><p class="field full">Formu kullanmak için tarayıcınızda JavaScript'i etkinleştirin veya bize telefon / e-posta ile ulaşın.</p></noscript>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section light" aria-labelledby="sss-baslik">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow reveal">Sıkça Sorulan Sorular</span>
+      <h2 id="sss-baslik" class="reveal">İletişim ve çalışma şekli</h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item reveal" open><summary>Farklı bir şehirdeyim, birlikte çalışabilir miyiz?</summary><p>Elbette. Tüm süreci online toplantılar, e-posta ve WhatsApp üzerinden yürütüyor, Türkiye'nin her ilindeki işletmelere hizmet veriyoruz.</p></details>
+      <details class="faq-item reveal"><summary>Ön görüşme ücretli mi?</summary><p>Hayır. İhtiyaçlarınızı dinlediğimiz ilk görüşme ve teklif hazırlığı ücretsizdir ve sizi herhangi bir taahhüt altına sokmaz.</p></details>
+      <details class="faq-item reveal"><summary>Teklif almak için hangi bilgileri hazırlamalıyım?</summary><p>İhtiyaç duyduğunuz hizmet, varsa mevcut web siteniz, beğendiğiniz örnek siteler, hedefleriniz ve tahmini bütçe aralığınız teklifi daha hızlı ve doğru hazırlamamıza yardımcı olur.</p></details>
+    </div>
+  </div>
+</section>

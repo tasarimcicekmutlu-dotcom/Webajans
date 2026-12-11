@@ -1,0 +1,136 @@
+<!--PAGE
+{
+  "title": "Ücretsiz Teklif Al | Web Sitesi, E-Ticaret, SEO | WebAjans",
+  "description": "Web sitesi, e-ticaret, özel yazılım, SEO, Google Ads, Meta reklam veya bakım hizmeti için ücretsiz teklif alın. Formu doldurun, teklifinizi hazırlayalım.",
+  "nav": "teklif",
+  "breadcrumb": [["Teklif Al"]],
+  "priority": 0.9,
+  "changefreq": "yearly"
+}
+-->
+<section class="page-hero">
+  <div class="hero-bg" aria-hidden="true"><div class="grid-bg"></div><div class="orb orb-1"></div></div>
+  <div class="container">
+    {{BREADCRUMB}}
+    <span class="eyebrow reveal">Ücretsiz Teklif</span>
+    <h1 class="reveal">Projenizi anlatın, <span class="accent">teklifinizi</span> hazırlayalım.</h1>
+    <p class="lead reveal">Formu doldurun; ihtiyaçlarınızı inceleyip kapsamı, takvimi ve fiyatı netleştirilmiş bir teklifle size dönüş yapalım. Teklif almak ücretsizdir ve herhangi bir taahhüt gerektirmez.</p>
+  </div>
+</section>
+
+<section class="section" id="form" aria-labelledby="form-baslik">
+  <div class="container contact-grid">
+    <div>
+      <span class="eyebrow reveal">Süreç Nasıl İşler?</span>
+      <h2 class="reveal" style="font-size:clamp(1.7rem,3vw,2.4rem)">3 adımda teklifiniz hazır</h2>
+      <ol class="side-steps">
+        <li class="reveal"><div><strong>Formu doldurun</strong><p>İhtiyacınızı ve hedeflerinizi kısaca anlatın.</p></div></li>
+        <li class="reveal" style="--d:.1s"><div><strong>Ön görüşme yapalım</strong><p>Detayları netleştirmek için sizinle iletişime geçelim.</p></div></li>
+        <li class="reveal" style="--d:.2s"><div><strong>Teklifinizi alın</strong><p>Kapsamı, takvimi ve fiyatı açıkça belirtilmiş yazılı teklifimizi iletelim.</p></div></li>
+      </ol>
+      <div class="contact-list">
+        <a href="#" data-wa="Merhaba, teklif almak istiyorum." class="contact-item reveal">
+          <span class="icon-box">{{ICON:whatsapp}}</span>
+          <span><small>Form yerine yazmak isterseniz</small><strong>WhatsApp ile yazın</strong></span>
+        </a>
+        <a href="{{PHONE_HREF}}" {{PHONE_ATTR}} class="contact-item reveal" style="--d:.05s">
+          <span class="icon-box">{{ICON:phone}}</span>
+          <span><small>Telefon</small><strong>{{PHONE_DISPLAY}}</strong></span>
+        </a>
+        <!--IF contact.phone2-->
+        <a href="{{PHONE2_HREF}}" class="contact-item reveal" style="--d:.08s">
+          <span class="icon-box">{{ICON:phone}}</span>
+          <span><small>Telefon 2</small><strong>{{PHONE2_DISPLAY}}</strong></span>
+        </a>
+        <!--ENDIF contact.phone2-->
+      </div>
+    </div>
+
+    <div class="form-wrap reveal reveal-right">
+      <span class="eyebrow">Teklif Formu</span>
+      <h2 id="form-baslik">Proje bilgileri</h2>
+      <form class="js-form form-grid" data-title="Yeni Teklif Talebi" action="#" method="post" novalidate>
+        <div class="hp-field" aria-hidden="true"><label for="t-hp">Bu alanı boş bırakın</label><input id="t-hp" name="hp_url" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field">
+          <label for="t-ad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+          <input id="t-ad" name="ad" type="text" autocomplete="name" maxlength="80" placeholder="Adınız Soyadınız" required>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="t-telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+          <input id="t-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="05XX XXX XX XX" required>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="t-eposta">E-posta <span class="req" aria-hidden="true">*</span></label>
+          <input id="t-eposta" name="eposta" type="email" autocomplete="email" maxlength="120" placeholder="ornek@firma.com" required>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="t-firma">Firma Adı</label>
+          <input id="t-firma" name="firma" type="text" autocomplete="organization" maxlength="120" placeholder="Firmanız (isteğe bağlı)">
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="t-hizmet">İlgilendiğiniz Hizmet <span class="req" aria-hidden="true">*</span></label>
+          <select id="t-hizmet" name="hizmet" required>
+            <option value="">Seçiniz</option>
+            <option value="web">Kurumsal Web Sitesi / Web Tasarım</option>
+            <option value="yazilim">Özel Web Yazılımı</option>
+            <option value="eticaret">E-Ticaret Sitesi</option>
+            <option value="seo">Google SEO</option>
+            <option value="reklam">Google Ads / Meta Reklam Yönetimi</option>
+            <option value="bakim">Aylık Web Sitesi Bakımı</option>
+            <option value="coklu">Birden fazla hizmet</option>
+          </select>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="t-website">Mevcut Web Siteniz</label>
+          <input id="t-website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="200" placeholder="www.firmaniz.com (varsa)">
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="t-butce">Tahmini Bütçe</label>
+          <select id="t-butce" name="butce">
+            <option value="">Seçiniz (isteğe bağlı)</option>
+            <option value="1">25.000 ₺ altı</option>
+            <option value="2">25.000 – 50.000 ₺</option>
+            <option value="3">50.000 – 100.000 ₺</option>
+            <option value="4">100.000 ₺ üzeri</option>
+            <option value="5">Henüz belli değil</option>
+          </select>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="t-zaman">Ne Zaman Başlamak İstersiniz?</label>
+          <select id="t-zaman" name="zaman">
+            <option value="">Seçiniz (isteğe bağlı)</option>
+            <option value="1">Hemen</option>
+            <option value="2">1 ay içinde</option>
+            <option value="3">1-3 ay içinde</option>
+            <option value="4">Henüz araştırıyorum</option>
+          </select>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="field full">
+          <label for="t-mesaj">Projenizden Bahsedin <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="t-mesaj" name="mesaj" minlength="10" maxlength="2000" placeholder="Hedefleriniz, ihtiyaç duyduğunuz özellikler, beğendiğiniz örnek siteler..." required></textarea>
+          <span class="hint">En az 10 karakter.</span>
+          <span class="msg" role="alert"></span>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="kvkk" required>
+          <span><a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum; kişisel verilerimin talebimin yanıtlanması amacıyla işlenmesini kabul ediyorum.</span>
+          <span class="msg" role="alert"></span>
+        </label>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <div class="form-foot">
+          <small>* ile işaretli alanlar zorunludur. Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır.</small>
+          <button type="submit" class="btn btn-primary">Teklif İste {{ICON:arrow}}</button>
+        </div>
+        <noscript><p class="field full">Formu kullanmak için tarayıcınızda JavaScript'i etkinleştirin veya bize telefon / e-posta ile ulaşın.</p></noscript>
+      </form>
+    </div>
+  </div>
+</section>
